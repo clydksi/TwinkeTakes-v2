@@ -8,7 +8,7 @@
 
   /* PLACEHOLDER: the small line printed on every strip */
   var CONFIG = {
-    credit: 'TwinkleTakes · ' + new Date().toLocaleDateString('en', { month: 'short', year: 'numeric' }),
+    credit: 'MMG Kids Christmas Party 2026',
     fileName: 'twinkletakes'
   };
 
