@@ -8,7 +8,7 @@
 
   /* PLACEHOLDER: the small line printed on every strip */
   var CONFIG = {
-    credit: 'MMG Kids Christmas Party 2026',
+    credit: 'MMG Kids\u02BC Christmas Party 2026', // U+02BC: an apostrophe Gaegu spaces well
     fileName: 'mmg-kids-party'
   };
 
@@ -1015,19 +1015,18 @@
 
   function drawCredit(ctx, th, rnd, message) {
     var msg = (message || '').trim();
-    var big = '700 44px ' + HAND, small = '700 ' + (msg ? 24 : 36) + 'px ' + HAND;
+    // The event line is big, dark on a white label, so it reads on every frame, even small on a phone.
+    var big = '700 44px ' + HAND, small = '700 ' + (msg ? 34 : 50) + 'px ' + HAND;
     ctx.textAlign = 'left';
-    if (th.creditBg) {
-      ctx.font = small;
-      var w = ctx.measureText(CONFIG.credit).width;
-      if (msg) { ctx.font = big; w = Math.max(w, ctx.measureText(msg).width); }
-      var top = msg ? H - 108 : H - 80;
-      sketch(ctx, rrPts(28, top, w + 34, msg ? 98 : 60, 26, 24), { fill: th.creditBg, rnd: rnd, lw: 3.5 });
-    }
-    ctx.fillStyle = th.credit;
-    if (msg) { ctx.font = big; ctx.fillText(msg, 44, H - 52); }
     ctx.font = small;
-    ctx.fillText(CONFIG.credit, 44, msg ? H - 20 : H - 34);
+    var w = ctx.measureText(CONFIG.credit).width;
+    if (msg) { ctx.font = big; w = Math.max(w, ctx.measureText(msg).width); }
+    var top = msg ? H - 114 : H - 92;
+    sketch(ctx, rrPts(26, top, w + 38, msg ? 104 : 76, 26, 24), { fill: th.creditBg || '#ffffff', rnd: rnd, lw: 3.5 });
+    ctx.fillStyle = th.creditBg ? th.credit : INK;
+    if (msg) { ctx.font = big; ctx.fillText(msg, 45, H - 60); }
+    ctx.font = small;
+    ctx.fillText(CONFIG.credit, 45, msg ? H - 24 : H - 37);
   }
 
   function dashed(ctx, fn) {

@@ -1116,8 +1116,8 @@
     g.fillStyle = '#ffffff'; g.fillText('TwinkleTakes ✦', SW / 2, 230);
     // second branding: the event, in white on a red outline
     g.font = '700 56px ' + hand;
-    g.lineWidth = 10; g.strokeStyle = '#c8423a'; g.strokeText('MMG Kids Christmas Party 2026', SW / 2, 318);
-    g.fillText('MMG Kids Christmas Party 2026', SW / 2, 318);
+    g.lineWidth = 10; g.strokeStyle = '#c8423a'; g.strokeText('MMG Kids\u02BC Christmas Party 2026', SW / 2, 318);
+    g.fillText('MMG Kids\u02BC Christmas Party 2026', SW / 2, 318);
     g.font = '700 50px ' + hand;
     g.lineWidth = 9; g.strokeStyle = '#3b4a52'; g.strokeText('Capture a Little Christmas Magic', SW / 2, sy + sh + 140);
     g.fillText('Capture a Little Christmas Magic', SW / 2, sy + sh + 140);
