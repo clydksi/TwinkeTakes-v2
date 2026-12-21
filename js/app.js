@@ -8,6 +8,7 @@
 
   var C = window.CWB;
   if (!C) return;
+  var F = window.CWBFaces || null; // face fun filters (js/faces.js)
   var W = C.W, H = C.H, THEMES = C.THEMES, LAYOUTS = C.LAYOUTS;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var MAX_STICKERS = 20;
@@ -70,7 +71,7 @@
     theme: 0, layout: 'two',
     view: '', mode: 'camera', phase: 'shoot',
     photos: [], bursts: [], stickers: [], selected: -1, slotSel: -1,
-    filter: 'none', beauty: 'off', message: '',
+    filter: 'none', beauty: 'off', face: 'off', message: '',
     stream: null, facing: 'user', camToken: 0, busy: false, raf: 0, timers: [], t: 0,
     timer: 3, mirror: true, sound: false, zoom: 1,
     resultUrl: null, file: null, gifUrl: null, gifFile: null
@@ -89,6 +90,8 @@
     if (load('cwb-sound') === 'true') state.sound = true;
     var bt = load('cwb-beauty');
     if (C.BEAUTY.some(function (b) { return b.id === bt; })) state.beauty = bt;
+    var fc = load('cwb-face');
+    if (F && F.PACKS.some(function (p) { return p.id === fc; })) state.face = fc;
   })();
 
   var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -325,7 +328,7 @@
       liveIndex: nextIndex(),
       filter: state.filter,
       beauty: state.beauty,
-      stickers: state.stickers,
+      stickers: live ? state.stickers.concat(liveFaceStickers()) : state.stickers,
       message: state.message,
       t: reduceMotion.matches ? 0 : state.t,
       highlight: state.phase === 'review' && state.slotSel >= 0 ? state.slotSel : null,
@@ -364,6 +367,7 @@
     // The preview is always mirrored for the front camera, like a mirror.
     // A slightly smaller preview while beauty is on keeps the live view smooth on phones.
     if (!grabInto(liveCanvas, state.beauty !== 'off' ? 540 : 720, state.facing === 'user')) return null;
+    if (faceOn()) F.track(liveCanvas, performance.now());
     if (state.filter !== 'none' || state.beauty !== 'off') {
       var img = liveCtx.getImageData(0, 0, liveCanvas.width, liveCanvas.height);
       C.beautyData(img, C.beautyById(state.beauty));
@@ -372,6 +376,78 @@
     }
     return liveCanvas;
   }
+
+  /* ---------- face fun: stickers that follow faces ---------- */
+
+  function faceOn() { return !!(F && state.face !== 'off' && F.ready()); }
+
+  // Stickers on the faces in the camera picture, placed in the photo slot being shot.
+  function liveFaceStickers() {
+    var i = nextIndex();
+    if (!faceOn() || i < 0) return [];
+    return F.stickersFor(state.face, { w: liveCanvas.width, h: liveCanvas.height }, LAYOUTS[state.layout].slots[i], false);
+  }
+
+  // When a photo is taken, the face stickers become normal stickers: they can be moved, resized or removed.
+  function keepFaceStickers(i, photo) {
+    if (!faceOn()) return;
+    // The preview is mirrored for the front camera; flip the faces if the saved photo isn't.
+    var flip = state.facing === 'user' && !saveMirror();
+    F.stickersFor(state.face, { w: photo.width, h: photo.height }, LAYOUTS[state.layout].slots[i], flip).forEach(function (st) {
+      if (state.stickers.length >= MAX_STICKERS) return;
+      st.slot = i;
+      state.stickers.push(st);
+    });
+  }
+
+  function syncFaceChips() {
+    $$('[data-face]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-face') === state.face));
+    });
+  }
+
+  function loadFaces(announce) {
+    if (!F || state.face === 'off') return;
+    var pick = state.face, name = F.packById(pick).name;
+    if (F.ready()) {
+      if (announce) setStatus('Face fun: ' + name + '. Look at the camera!');
+      return;
+    }
+    if (announce) setStatus('Getting ' + name + ' ready… (only slow the first time)');
+    F.load().then(function () {
+      if (announce && state.face === pick && state.view === 'studio' && state.phase === 'shoot') {
+        setStatus('Face fun: ' + name + '. Look at the camera!');
+      }
+    }).catch(function () {
+      state.face = 'off';
+      save('cwb-face', state.face);
+      syncFaceChips();
+      setStatus('Face fun didn’t load on this device. You can still add the hat, beard, antlers and nose as stickers after your photos.', true);
+    });
+  }
+
+  (function faceChips() {
+    var box = $('[data-face-chips]');
+    if (!box) return;
+    if (!F) { box.closest('.option').hidden = true; return; }
+    F.PACKS.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = p.name;
+      b.setAttribute('data-face', p.id);
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        state.face = p.id;
+        save('cwb-face', state.face);
+        syncFaceChips();
+        if (p.id === 'off') setStatus('Face fun off.');
+        else loadFaces(true);
+      });
+      box.appendChild(b);
+    });
+    syncFaceChips();
+  })();
 
   // A rolling buffer of small frames, used to make the animated GIF.
   var RING = 8, ring = [], ringPos = 0, ringCount = 0, lastRing = 0;
@@ -434,6 +510,7 @@
       var i = nextIndex();
       setStatus((total() > 1 ? 'Photo ' + (i + 1) + ' of ' + total() + '. ' : '') + 'Press Capture, tap the photo or press Space when you’re ready!');
       updateFlip();
+      loadFaces(false);
       cancelAnimationFrame(state.raf);
       state.raf = requestAnimationFrame(loop);
     }).catch(function (err) {
@@ -454,6 +531,7 @@
     if (state.stream) state.stream.getTracks().forEach(function (t) { t.stop(); });
     state.stream = null;
     els.video.srcObject = null;
+    if (F) F.clear();
   }
 
   function updateFlip() {
@@ -495,6 +573,7 @@
     if (!grabInto(c, 1600, saveMirror())) return;
     state.photos[i] = c;
     state.bursts[i] = takeBurst();
+    keepFaceStickers(i, c);
     shutter();
     els.flash.classList.remove('is-on');
     void els.flash.offsetWidth;
@@ -666,6 +745,7 @@
     if (i < 0) return;
     state.photos[i] = null;
     state.bursts[i] = null;
+    state.stickers = state.stickers.filter(function (st) { return !(st.auto && st.slot === i); });
     state.slotSel = -1;
     state.selected = -1;
     state.phase = 'shoot';

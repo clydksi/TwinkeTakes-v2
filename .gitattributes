@@ -4,3 +4,5 @@
 *.jpeg binary
 *.png binary
 *.webp binary
+*.wasm binary
+*.tflite binary
