@@ -80,6 +80,8 @@ a { color: inherit; }
 .logo__link:hover .logo__mark { transform: rotate(-8deg) scale(1.06); }
 .logo__name { margin-top: 2px; font: 700 1.6rem/1 var(--hand); color: var(--ink); letter-spacing: .02em; }
 .logo__name::after { content: ' ✦'; color: var(--gold); font-size: .8em; }
+/* second branding: the event this copy of the booth is for */
+.logo__event { margin-top: 3px; font: 700 1.05rem/1.1 var(--hand); color: var(--red); letter-spacing: .02em; }
 .logo__tagline { margin-top: 2px; font: italic .8rem/1.2 var(--serif); color: var(--ink-soft); }
 
 /* ---------- Steps ---------- */
