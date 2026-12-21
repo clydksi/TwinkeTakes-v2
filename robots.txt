@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# PLACEHOLDER: replace with your real domain
-Sitemap: https://www.example.com/sitemap.xml
+Sitemap: https://twinketakes-v2.vercel.app/sitemap.xml

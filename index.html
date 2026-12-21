@@ -3,28 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>TwinkleTakes | Capture a Little Christmas Magic</title>
-  <meta name="description" content="TwinkleTakes is a free Christmas photo booth in your browser. Pick a frame, strike a pose, add stickers and take home a little Christmas magic. Your photos never leave your device.">
-  <meta name="application-name" content="TwinkleTakes">
-  <meta name="apple-mobile-web-app-title" content="TwinkleTakes">
+  <title>Photo Booth | MMG Kids Christmas Party 2026</title>
+  <meta name="description" content="The photo booth for the MMG Kids Christmas Party 2026. Pick a frame, strike a pose, add stickers and take home your photo strip. Your photos never leave your device.">
+  <meta name="application-name" content="MMG Photo Booth">
+  <meta name="apple-mobile-web-app-title" content="MMG Photo Booth">
   <meta name="theme-color" content="#F4F2EE">
   <meta name="color-scheme" content="light">
 
-  <!-- PLACEHOLDER: set your real domain, then uncomment -->
-  <!-- <link rel="canonical" href="https://www.example.com/"> -->
+  <link rel="canonical" href="https://twinketakes-v2.vercel.app/">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="TwinkleTakes">
-  <meta property="og:title" content="TwinkleTakes | Capture a Little Christmas Magic">
+  <meta property="og:url" content="https://twinketakes-v2.vercel.app/">
+  <meta property="og:site_name" content="MMG Kids Christmas Party 2026">
+  <meta property="og:title" content="Photo Booth | MMG Kids Christmas Party 2026">
   <meta property="og:description" content="Pick a Christmas frame, snap your photos, add stickers and take your strip home.">
   <meta name="twitter:card" content="summary_large_image">
-  <!-- Link preview picture. Facebook and Messenger need the full address: when the site has its
-       final domain, change these to https://YOUR-DOMAIN/assets/og-image.jpg -->
-  <meta property="og:image" content="/assets/og-image.jpg">
+  <!-- Link preview picture. Facebook and Messenger need the full address. -->
+  <meta property="og:image" content="https://twinketakes-v2.vercel.app/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="TwinkleTakes: three Christmas photo strips and the words Capture a Little Christmas Magic">
-  <meta name="twitter:image" content="/assets/og-image.jpg">
+  <meta property="og:image:alt" content="MMG Kids Christmas Party 2026 photo booth: three Christmas photo strips and the words Capture a Little Christmas Magic">
+  <meta name="twitter:image" content="https://twinketakes-v2.vercel.app/assets/og-image.jpg">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
@@ -70,10 +69,10 @@
   <canvas id="snow" aria-hidden="true"></canvas>
 
   <header class="logo">
-    <a href="#/" class="logo__link" aria-label="TwinkleTakes, home">
+    <a href="#/" class="logo__link" aria-label="MMG Kids Christmas Party photo booth, home">
       <svg class="logo__mark" aria-hidden="true" style="filter:url(#sketch)"><use href="#snowman"/></svg>
-      <span class="logo__name">TwinkleTakes</span>
-      <span class="logo__tagline">Capture a Little Christmas Magic</span>
+      <span class="logo__name">MMG Kids Christmas Party</span>
+      <span class="logo__tagline">Photo Booth · Capture a Little Christmas Magic</span>
     </a>
   </header>
 
@@ -88,7 +87,7 @@
   <main id="main">
     <!-- ============ HOME: pick a frame ============ -->
     <section class="view view--home" data-view="home" aria-labelledby="home-title">
-      <h1 id="home-title" class="sr-only">TwinkleTakes: capture a little Christmas magic. Choose your photo frame.</h1>
+      <h1 id="home-title" class="sr-only">MMG Kids Christmas Party 2026 photo booth. Choose your photo frame.</h1>
 
       <div class="stage" data-stage>
         <svg class="booth" viewBox="0 0 520 480" role="img" aria-labelledby="booth-label">
@@ -325,13 +324,13 @@
         <img class="result__img" data-result-img alt="Your Christmas photo strip" width="1080" height="1350">
       </div>
       <div class="controls controls--wrap">
-        <a class="btn btn--primary" data-download download="twinkletakes.jpg" href="#">Download</a>
+        <a class="btn btn--primary" data-download download="mmg-kids-party.jpg" href="#">Download</a>
         <button class="btn" type="button" data-share hidden>Share</button>
-        <a class="btn" data-story hidden href="#" download="twinkletakes-story.jpg" title="9:16, made for Instagram and Facebook Stories">Story size <span aria-hidden="true">📱</span></a>
+        <a class="btn" data-story hidden href="#" download="mmg-kids-party-story.jpg" title="9:16, made for Instagram and Facebook Stories">Story size <span aria-hidden="true">📱</span></a>
       </div>
       <div class="controls controls--wrap">
         <button class="btn btn--ghost" type="button" data-gif hidden>Make a GIF</button>
-        <a class="btn" data-gif-download hidden download="twinkletakes.gif" href="#">Download GIF</a>
+        <a class="btn" data-gif-download hidden download="mmg-kids-party.gif" href="#">Download GIF</a>
         <button class="btn" type="button" data-gif-share hidden>Share GIF</button>
       </div>
       <p class="hint" data-gif-status aria-live="polite"></p>
@@ -348,21 +347,5 @@
     <p><span aria-hidden="true">🔒</span> Your photos stay on your device. Nothing is uploaded or saved.</p>
   </footer>
 
-  <!-- Coffee corner: a small QR in the corner that opens a thank-you note -->
-  <details class="coffee">
-    <summary class="coffee__tab" aria-label="Namamasko po! Send a Christmas gift">
-      <img src="assets/gcash-qr.png" alt="" width="44" height="44" loading="lazy">
-      <span>Namamasko po! 🎁</span>
-    </summary>
-    <div class="coffee__card">
-      <img class="coffee__qr" src="assets/gcash-qr.png" alt="GCash and InstaPay QR code for a Christmas gift" width="200" height="200" loading="lazy">
-      <p class="coffee__title">Namamasko po! 🎄</p>
-      <p>TwinkleTakes is free, with no ads and no sign-up. If it made your Christmas a little brighter, send a little pamasko. Totally optional, always appreciated. Salamat po!</p>
-      <ol class="coffee__steps">
-        <li>Open <b>GCash</b> (or any InstaPay bank app) and tap <b>QR</b>. Your phone's camera app can't read payment codes.</li>
-        <li>On this phone? Tap <b>Save QR</b>, then use <b>Upload QR</b> in GCash and pick the saved picture.</li>
-      </ol>
-      <a class="btn coffee__save" href="assets/gcash-qr.png" download="twinkletakes-pamasko-qr.png">Save QR</a>    </div>
-  </details>
 </body>
 </html>

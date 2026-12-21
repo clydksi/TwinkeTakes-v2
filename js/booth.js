@@ -9,7 +9,7 @@
   /* PLACEHOLDER: the small line printed on every strip */
   var CONFIG = {
     credit: 'MMG Kids Christmas Party 2026',
-    fileName: 'twinkletakes'
+    fileName: 'mmg-kids-party'
   };
 
   var W = 1080, H = 1350;

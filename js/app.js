@@ -179,17 +179,6 @@
 
   /* ================= router ================= */
 
-  // Coffee corner: closes on a tap outside it or on Escape.
-  var coffee = document.querySelector('.coffee');
-  if (coffee) {
-    document.addEventListener('click', function (e) {
-      if (coffee.open && !coffee.contains(e.target)) coffee.open = false;
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && coffee.open) { coffee.open = false; coffee.querySelector('summary').focus(); }
-    });
-  }
-
   function route() {
     var h = location.hash.replace(/^#\/?/, '');
     var view = 'home';
@@ -208,7 +197,6 @@
     state.view = view;
     document.body.setAttribute('data-current', view);
     updateSteps(view);
-    if (coffee) coffee.open = false;
     els.views.forEach(function (v) { v.hidden = v.getAttribute('data-view') !== view; });
 
     if (h === 'camera' || h === 'upload') enterStudio(h);
@@ -1043,12 +1031,16 @@
     var hand = '"Gaegu", "Comic Sans MS", cursive';
     g.textAlign = 'center';
     g.lineJoin = 'round';
-    g.font = '700 104px ' + hand;
-    g.lineWidth = 12; g.strokeStyle = '#3b4a52'; g.strokeText('TwinkleTakes ✦', SW / 2, 260);
-    g.fillStyle = '#ffffff'; g.fillText('TwinkleTakes ✦', SW / 2, 260);
+    var title = 'MMG Kids Christmas Party ✦';
+    // shrink the title until it fits the 1080px width, keeping a margin
+    var ts = 104;
+    g.font = '700 ' + ts + 'px ' + hand;
+    while (ts > 56 && g.measureText(title).width > SW - 100) { ts -= 4; g.font = '700 ' + ts + 'px ' + hand; }
+    g.lineWidth = 12; g.strokeStyle = '#3b4a52'; g.strokeText(title, SW / 2, 260);
+    g.fillStyle = '#ffffff'; g.fillText(title, SW / 2, 260);
     g.font = '700 50px ' + hand;
-    g.lineWidth = 9; g.strokeText('Capture a Little Christmas Magic', SW / 2, sy + sh + 140);
-    g.fillText('Capture a Little Christmas Magic', SW / 2, sy + sh + 140);
+    g.lineWidth = 9; g.strokeText('2026 · Capture a Little Christmas Magic', SW / 2, sy + sh + 140);
+    g.fillText('2026 · Capture a Little Christmas Magic', SW / 2, sy + sh + 140);
 
     if (story.url) URL.revokeObjectURL(story.url);
     story.url = null; story.file = null;
