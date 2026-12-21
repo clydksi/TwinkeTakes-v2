@@ -1015,18 +1015,25 @@
 
   function drawCredit(ctx, th, rnd, message) {
     var msg = (message || '').trim();
-    // The event line is big, dark on a white label, so it reads on every frame, even small on a phone.
+    // The event line is big and extra bold, so it reads even small on a phone.
     var big = '700 44px ' + HAND, small = '700 ' + (msg ? 34 : 50) + 'px ' + HAND;
     ctx.textAlign = 'left';
+    ctx.lineJoin = 'round';
+    if (th.creditBg) { // only the frames that always had a label behind the text
+      ctx.font = small;
+      var w = ctx.measureText(CONFIG.credit).width;
+      if (msg) { ctx.font = big; w = Math.max(w, ctx.measureText(msg).width); }
+      var top = msg ? H - 114 : H - 92;
+      sketch(ctx, rrPts(26, top, w + 38, msg ? 104 : 76, 26, 24), { fill: th.creditBg, rnd: rnd, lw: 3.5 });
+    }
+    ctx.fillStyle = ctx.strokeStyle = th.credit;
+    if (msg) { ctx.font = big; ctx.fillText(msg, 45, H - 58); }
     ctx.font = small;
-    var w = ctx.measureText(CONFIG.credit).width;
-    if (msg) { ctx.font = big; w = Math.max(w, ctx.measureText(msg).width); }
-    var top = msg ? H - 114 : H - 92;
-    sketch(ctx, rrPts(26, top, w + 38, msg ? 104 : 76, 26, 24), { fill: th.creditBg || '#ffffff', rnd: rnd, lw: 3.5 });
-    ctx.fillStyle = th.creditBg ? th.credit : INK;
-    if (msg) { ctx.font = big; ctx.fillText(msg, 45, H - 60); }
-    ctx.font = small;
-    ctx.fillText(CONFIG.credit, 45, msg ? H - 24 : H - 37);
+    // Gaegu stops at weight 700: tracing the letters in their own colour thickens them further.
+    ctx.lineWidth = msg ? 2.5 : 3.5;
+    var y = msg ? H - 22 : H - 26;
+    ctx.strokeText(CONFIG.credit, 45, y);
+    ctx.fillText(CONFIG.credit, 45, y);
   }
 
   function dashed(ctx, fn) {
