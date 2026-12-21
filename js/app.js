@@ -1031,16 +1031,16 @@
     var hand = '"Gaegu", "Comic Sans MS", cursive';
     g.textAlign = 'center';
     g.lineJoin = 'round';
-    var title = 'MMG Kids Christmas Party ✦';
-    // shrink the title until it fits the 1080px width, keeping a margin
-    var ts = 104;
-    g.font = '700 ' + ts + 'px ' + hand;
-    while (ts > 56 && g.measureText(title).width > SW - 100) { ts -= 4; g.font = '700 ' + ts + 'px ' + hand; }
-    g.lineWidth = 12; g.strokeStyle = '#3b4a52'; g.strokeText(title, SW / 2, 260);
-    g.fillStyle = '#ffffff'; g.fillText(title, SW / 2, 260);
+    g.font = '700 104px ' + hand;
+    g.lineWidth = 12; g.strokeStyle = '#3b4a52'; g.strokeText('TwinkleTakes ✦', SW / 2, 230);
+    g.fillStyle = '#ffffff'; g.fillText('TwinkleTakes ✦', SW / 2, 230);
+    // second branding: the event, in white on a red outline
+    g.font = '700 56px ' + hand;
+    g.lineWidth = 10; g.strokeStyle = '#c8423a'; g.strokeText('MMG Kids Christmas Party 2026', SW / 2, 318);
+    g.fillText('MMG Kids Christmas Party 2026', SW / 2, 318);
     g.font = '700 50px ' + hand;
-    g.lineWidth = 9; g.strokeText('2026 · Capture a Little Christmas Magic', SW / 2, sy + sh + 140);
-    g.fillText('2026 · Capture a Little Christmas Magic', SW / 2, sy + sh + 140);
+    g.lineWidth = 9; g.strokeStyle = '#3b4a52'; g.strokeText('Capture a Little Christmas Magic', SW / 2, sy + sh + 140);
+    g.fillText('Capture a Little Christmas Magic', SW / 2, sy + sh + 140);
 
     if (story.url) URL.revokeObjectURL(story.url);
     story.url = null; story.file = null;
